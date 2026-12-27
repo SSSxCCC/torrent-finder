@@ -63,7 +63,8 @@ def normalize(rows):
         if not ih or ih == DEAD_HASH:
             continue  # dead/removed torrent
         try:
-            added = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(int(row.get("add_time") or 0)))
+            ts = int(row.get("add_time") or 0)
+            added = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ts)) if ts > 0 else ""
         except (ValueError, OSError):
             added = ""
         items.append({

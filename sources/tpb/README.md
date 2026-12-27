@@ -27,6 +27,7 @@ Dead torrents (all-zero info_hash) are filtered out automatically.
 
 ## Pitfalls
 
+- **Use BROAD keywords, filter locally**: apibay matches multi-word queries strictly — "daredevil born again s01" returns 0 results while "daredevil born again" returns 100. Search the base title, then filter titles for season/episode/quality locally (the JSON has `title` + `size_bytes` for this).
 - **Proxy needed in CN**: direct connection fails; script uses `trust_env=True` so system proxy is used. Fallback: `--proxy http://127.0.0.1:7890`.
 - apibay caps at ~100 results per query and does not paginate; for broad keywords refine the query.
 - Results skew English/global; Chinese-titled content is better covered by the skrbt source.

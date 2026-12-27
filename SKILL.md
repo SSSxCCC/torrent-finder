@@ -32,7 +32,7 @@ If it fails (no Python or no requests), install: `pip install requests` (or `pyt
 `<skillRoot>` is the directory containing this SKILL.md. Every subdirectory of `<skillRoot>\sources\` (except `_template`) is one resource source. For each source:
 
 1. Read its `README.md` to learn what it covers, its search script, and how to run it.
-2. Run the source's search script with the keyword (and options it documents). Prefer `--magnets 10` so magnet links are fetched for all top results in one run.
+2. Run the source's search script with the keyword and the options its README documents (each source has different options; e.g. skrbt uses `--magnets N` to fetch magnet links for top results, tpb/nyaa always include magnets).
 3. Read the script's JSON output (or stdout) and collect results.
 
 Currently available sources:

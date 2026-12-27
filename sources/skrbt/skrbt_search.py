@@ -441,19 +441,28 @@ def parse_results(page, base):
 
 
 def get_magnet(s, detail_url, referer, log=None, tag=""):
-    """Open a detail page in the same session and extract the magnet link + hash."""
-    try:
-        d = retry_get(s, detail_url, timeout=TIMEOUT, tries=2, log=log, tag=tag,
-                      headers={"Referer": referer, "Sec-Fetch-Site": "same-origin",
-                               "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document"})
-    except Exception:
-        return None, None
-    if d.status_code != 200 or "种子哈希" not in d.text:
-        return None, None
-    m = re.search(r'<a id="magnet" href="(magnet:\?[^"]+)"', d.text)
-    h = re.search(r'种子哈希：\s*([0-9A-Fa-f]{40})', d.text)
-    return (html.unescape(m.group(1)) if m else None,
-            h.group(1) if h else None)
+    """Open a detail page in the same session and extract the magnet link + hash.
+
+    The detail page can intermittently return an intermediate/challenge page
+    instead of the real content; retry on content-level failure too.
+    """
+    for attempt in range(3):
+        try:
+            d = retry_get(s, detail_url, timeout=TIMEOUT, tries=2, log=log, tag=tag,
+                          headers={"Referer": referer, "Sec-Fetch-Site": "same-origin",
+                                   "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document"})
+        except Exception:
+            d = None
+        if d is not None and d.status_code == 200 and "种子哈希" in d.text:
+            m = re.search(r'<a id="magnet" href="(magnet:\?[^"]+)"', d.text)
+            h = re.search(r'种子哈希：\s*([0-9A-Fa-f]{40})', d.text)
+            return (html.unescape(m.group(1)) if m else None,
+                    h.group(1) if h else None)
+        if attempt < 2:
+            if log:
+                log(f"    [magnet] 详情页内容未就绪，重试 {attempt + 1}/2 ...")
+            time.sleep(1.5)
+    return None, None
 
 
 def attempt_mirror(base, keyword, log):
