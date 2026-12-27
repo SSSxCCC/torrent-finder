@@ -36,7 +36,11 @@ If it fails (no Python or no requests), install: `pip install requests` (or `pyt
 3. Read the script's JSON output (or stdout) and collect results.
 
 Currently available sources:
-- `sources/skrbt/` — skrbtso.top and its mirrors (Chinese magnet search, LETSCHA challenge, pure `requests`).
+- `sources/skrbt/` — skrbtso.top and its mirrors (Chinese magnet search; best for Chinese-titled content, 中字/国配). Direct connection preferred.
+- `sources/tpb/` — The Pirate Bay via apibay.org JSON API (general/global content, English titles; reliable JSON, no challenge). Usually needs proxy.
+- `sources/nyaa/` — nyaa.si (anime/Japanese content, fansubs; HTML parsing). Usually needs proxy.
+
+Search strategy: run the source(s) whose language/coverage matches the title — Chinese keyword → skrbt first; English/global keyword → tpb; anime → nyaa (and tpb). Run more than one when unsure, then merge.
 
 If a source fails, report the failure briefly and continue with other sources. Do not redesign a source's approach on the fly unless the user asks; consult its README first.
 
