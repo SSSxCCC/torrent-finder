@@ -9,7 +9,10 @@ Works with any agent that loads `SKILL.md` (Copilot CLI, Strata, Claude Code). T
 Clone into your personal skills directory:
 
 ```powershell
+# Copilot CLI
 git clone https://github.com/SSSxCCC/torrent-finder.git "$HOME\.copilot\skills\torrent-finder"
+# Strata
+git clone https://github.com/SSSxCCC/torrent-finder.git "$HOME\.strata\data\skills\torrent-finder"
 ```
 
 ## Requirements
